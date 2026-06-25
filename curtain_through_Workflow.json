@@ -1,0 +1,598 @@
+{
+  "id": "36fe80e0-1377-4bc7-ae5d-ae8b8f29f80a",
+  "revision": 0,
+  "last_node_id": 79,
+  "last_link_id": 184,
+  "nodes": [
+    {
+      "id": 76,
+      "type": "AILab_ColorInput",
+      "pos": [
+        -570.3909007146815,
+        581.4446514956368
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "COLOR",
+          "type": "COLORCODE",
+          "links": [
+            176
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_ColorInput"
+      },
+      "widgets_values": [
+        "black",
+        "#00ff00"
+      ],
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 69,
+      "type": "InvertMask",
+      "pos": [
+        -57.210900714680044,
+        -93.735348504362
+      ],
+      "size": [
+        140,
+        26
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 178
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            165
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 71,
+      "type": "PreviewImage",
+      "pos": [
+        -503.7009007146791,
+        836.7546514956375
+      ],
+      "size": [
+        140,
+        246
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 168
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        -48.79956099299804,
+        43.775511943523064
+      ],
+      "size": [
+        225,
+        72.23332977294922
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 107
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 177
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            162
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 75,
+      "type": "AILab_ColorToMask",
+      "pos": [
+        -44.04090071468167,
+        220.864651495637
+      ],
+      "size": [
+        300,
+        108
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 180
+        },
+        {
+          "name": "mask_color",
+          "type": "COLORCODE",
+          "widget": {
+            "name": "mask_color"
+          },
+          "link": 176
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            177,
+            178,
+            179
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_ColorToMask"
+      },
+      "widgets_values": [
+        false,
+        10,
+        "#FFFFFF"
+      ],
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 44,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        373.933812725263,
+        10.298965479557692
+      ],
+      "size": [
+        270,
+        220.23333740234375
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 163
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 162
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 165
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            172
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ]
+    },
+    {
+      "id": 70,
+      "type": "AILab_ImageCombiner",
+      "pos": [
+        790.8590992853175,
+        -165.12534850436165
+      ],
+      "size": [
+        300,
+        194
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "foreground",
+          "type": "IMAGE",
+          "link": 171
+        },
+        {
+          "name": "background",
+          "type": "IMAGE",
+          "link": 172
+        },
+        {
+          "name": "foreground_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            168
+          ]
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_ImageCombiner"
+      },
+      "widgets_values": [
+        "multiply",
+        0.3,
+        1,
+        50,
+        50
+      ],
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 52,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        -69.20830397395581,
+        -275.4626981099196
+      ],
+      "size": [
+        225,
+        72.23332977294922
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 111
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 179
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            171
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 23,
+      "type": "LoadImage",
+      "pos": [
+        -585.8985949590622,
+        166.83265134019047
+      ],
+      "size": [
+        344,
+        344.23333740234375
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            107,
+            180
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "*curtain Image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "from-PixAI-1892051700351781643-curtain.png",
+        "image"
+      ]
+    },
+    {
+      "id": 50,
+      "type": "LoadImage",
+      "pos": [
+        -590.0528187444639,
+        -252.1903044636794
+      ],
+      "size": [
+        344,
+        344.23333740234375
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            111,
+            163
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "*Background Image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "from-PixAI-1881052047459308621-kossori...10 (1).png",
+        "image"
+      ]
+    }
+  ],
+  "links": [
+    [
+      107,
+      23,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      111,
+      50,
+      0,
+      52,
+      0,
+      "IMAGE"
+    ],
+    [
+      162,
+      25,
+      0,
+      44,
+      1,
+      "IMAGE"
+    ],
+    [
+      163,
+      50,
+      0,
+      44,
+      0,
+      "IMAGE"
+    ],
+    [
+      165,
+      69,
+      0,
+      44,
+      2,
+      "MASK"
+    ],
+    [
+      168,
+      70,
+      0,
+      71,
+      0,
+      "IMAGE"
+    ],
+    [
+      171,
+      52,
+      0,
+      70,
+      0,
+      "IMAGE"
+    ],
+    [
+      172,
+      44,
+      0,
+      70,
+      1,
+      "IMAGE"
+    ],
+    [
+      176,
+      76,
+      0,
+      75,
+      1,
+      "COLORCODE"
+    ],
+    [
+      177,
+      75,
+      0,
+      25,
+      1,
+      "MASK"
+    ],
+    [
+      178,
+      75,
+      0,
+      69,
+      0,
+      "MASK"
+    ],
+    [
+      179,
+      75,
+      0,
+      52,
+      1,
+      "MASK"
+    ],
+    [
+      180,
+      23,
+      0,
+      75,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "*Input",
+      "bounding": [
+        -652.2225818181827,
+        -333.5930244891898,
+        482.39776779785143,
+        1028.7529659515394
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Output",
+      "bounding": [
+        -644.9021556707238,
+        751.2041800182569,
+        477.4044617431647,
+        348.27316779785133
+      ],
+      "color": "#8A8",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.620921323059155,
+      "offset": [
+        1129.603360714679,
+        426.57665850436194
+      ]
+    },
+    "frontendVersion": "1.45.15",
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
