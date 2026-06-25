@@ -2,9 +2,11 @@
 ComfyUI execution environment for Google Colab(Free)
 
 ## Features 
-  - SDXL + ControlNet 
-  - Smartphone screen compositing
-  - Background preserved
+  - Load images: Background Image + Curtains Image (green-screen processed)
+  - Automatically remove the green-screen area from the curtains image
+  - Extract the curtain region from the background image
+  - Blend the curtain image with the extracted curtain region using adjustable transparency
+  - Create a natural see-through curtain effect while preserving the original background
 
 ## Usage 
   If you already have ComfyUI installed
@@ -22,11 +24,4 @@ ComfyUI execution environment for Google Colab(Free)
   providing a minimal environment capable of running the included workflow on Google Colab.
 
   After importing the workflow, 
-  upload either Smartphone_imageA.png or Smartphone_imageB.png to the "Smartphone Image" node.
-
-## Changelog
-  v1.1 (2026-06-22)
-  - Added a threshold setting to Color to Mask.
-  - Added the following custom node:
-    - ComfyUI-RMBG
-  - Added JSON workflow files.
+  upload Background_Image.png to the "Background Image" node and Curtains_Image.png to the "Curtain Image" node.
